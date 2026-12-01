@@ -1,50 +1,58 @@
 
 <?php
 session_start();
-// include 'db.php';
+require_once "db.php";
 
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $email = $_POST['email'];
-    $password = $_POST['password'];
-    $role = $_POST['role'];
+    $email = $_POST["email"];
+    $password = $_POST["password"];
+    $role = $_POST["role"];
 
-    $sql = "SELECT * FROM User WHERE email = ? AND role = ?";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("ss", $email, $role);
-    $stmt->execute();
+    if ($role == "Client") {
+        $sql = "SELECT * FROM Client WHERE Email = ?";
+        $id_column = "Client_ID";
+        $dashboard = "Client/dashboard.php";
 
-    $result = $stmt->get_result();
+    } elseif ($role == "Freelancer") {
+        $sql = "SELECT * FROM Freelancer WHERE Email = ?";
+        $id_column = "Freelancer_ID";
+        $dashboard = "Freelancer/dashboard.php";
 
-    if ($result->num_rows == 1) {
+    } else {
+        $error = "Please select a valid role.";
+    }
 
-        $user = $result->fetch_assoc();
+    if ($error == "") {
 
-        if (password_verify($password, $user['password'])) {
+        $stmt = $conn->prepare($sql);
+        $stmt->execute([$email]);
 
-            $_SESSION['user_id'] = $user['user_id'];
-            $_SESSION['email'] = $user['email'];
-            $_SESSION['role'] = $user['role'];
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($user && $password == $user["Password"]) {
 
             if ($role == "Client") {
-                header("Location: client_dashboard.php");
+                $_SESSION["client_id"] = $user[$id_column];
             } else {
-                header("Location: freelancer_dashboard.php");
+                $_SESSION["freelancer_id"] = $user[$id_column];
             }
 
+            $_SESSION["email"] = $user["Email"];
+            $_SESSION["role"] = $role;
+
+            header("Location: " . $dashboard);
             exit();
 
         } else {
             $error = "Invalid email or password.";
         }
-
-    } else {
-        $error = "Invalid email or password.";
     }
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
