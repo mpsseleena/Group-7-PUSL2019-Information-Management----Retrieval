@@ -114,4 +114,61 @@ try {
 } catch (PDOException $e) {
     $error_msg = "Could not load reviews: " . htmlspecialchars($e->getMessage());
 }
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Ratings & Reviews | AI Freelance</title>
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+            body { background: #f5f8fa; color: #17251f; }
+            a { text-decoration: none; }
+            .navbar { height: 75px; display: flex; align-items: center; justify-content: space-between; padding: 0 7%; background: white; border-bottom: 1px solid #eeeeee; position: sticky; top: 0; z-index: 1000; }
+            .logo { font-size: 23px; font-weight: bold; color: #202d27; }
+            .logo span { color: #2eb872; }
+            .logo small { display: block; font-size: 9px; font-weight: normal; color: #777; letter-spacing: .5px; }
+            .nav-links { display: flex; gap: 27px; }
+            .nav-links a { color: #444; font-size: 13px; transition: .3s; }
+            .nav-links a:hover, .nav-links .active { color: #2eb872; font-weight: bold; }
+            .nav-buttons { display: flex; gap: 10px; align-items: center; }
+            .nav-buttons a { padding: 10px 18px; border-radius: 5px; font-size: 13px; }
+            .login-btn { border: 1px solid #999; color: #333; }
+            .signup-btn { background: #2eb872; color: white; }
+            .container { width: 88%; max-width: 1150px; margin: 40px auto; }
+            .page-header { margin-bottom: 30px; }
+            .page-header span { color: #2eb872; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+            .page-header h1 { font-size: 30px; margin: 8px 0; }
+            .page-header p { color: #666; font-size: 14px; }
+            .alert { padding: 14px 18px; border-radius: 7px; margin-bottom: 22px; font-size: 14px; }
+            .alert-success { background: #e8f8ef; color: #176b4a; border: 1px solid #b6e6cb; }
+            .alert-error { background: #fdeaea; color: #a72e2e; border: 1px solid #f5c2c2; }
+            .main-grid { display: grid; grid-template-columns: 380px 1fr; gap: 30px; align-items: start; }
+            @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+            .form-card { background: white; padding: 28px; border-radius: 10px; border: 1px solid #eeeeee; box-shadow: 0 4px 18px rgba(0,0,0,0.04); }
+            .form-card h2 { font-size: 19px; margin-bottom: 6px; }
+            .form-card .sub { font-size: 13px; color: #777; margin-bottom: 20px; }
+            .form-group { margin-bottom: 16px; }
+            .form-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 7px; color: #333; }
+            .form-group select, .form-group textarea { width: 100%; padding: 11px 12px; border: 1px solid #dcdcdc; border-radius: 6px; font-size: 13px; outline: none; }
+            .form-group select:focus, .form-group textarea:focus { border-color: #2eb872; }
+            .btn-submit { width: 100%; padding: 13px; background: #2eb872; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer; transition: .3s; }
+            .btn-submit:hover { background: #23975c; }
+            .feed-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 15px; flex-wrap: wrap; }
+            .filter-bar { display: flex; gap: 10px; }
+            .filter-bar input, .filter-bar select { padding: 10px 12px; border: 1px solid #dcdcdc; border-radius: 6px; font-size: 13px; background: white; }
+            .reviews-list { display: flex; flex-direction: column; gap: 16px; }
+            .review-card { background: white; padding: 24px; border-radius: 10px; border: 1px solid #eeeeee; box-shadow: 0 3px 12px rgba(0,0,0,0.03); }
+            .review-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 10px; }
+            .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+            .badge-client { background: #e8f8ef; color: #176b4a; }
+            .badge-freelancer { background: #e8f1fb; color: #1e56a0; }
+            .stars { color: #e7a52b; font-size: 16px; letter-spacing: 2px; }
+            .review-project { font-size: 16px; font-weight: bold; color: #17251f; margin: 6px 0; }
+            .review-comment { font-size: 14px; line-height: 1.6; color: #555; margin: 12px 0; }
+            .review-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid #f0f0f0; font-size: 12px; color: #777; }
+            .avg-pill { background: #fff8e6; color: #b7791f; padding: 4px 10px; border-radius: 5px; font-weight: bold; }
+            footer { background: #17251f; color: #bdc7c1; text-align: center; padding: 22px; margin-top: 60px; font-size: 12px; }
+        </style>
+    </head>
+</html>
 ?>
