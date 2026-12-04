@@ -50,3 +50,38 @@ BEGIN
 
     RETURN @AvgRating;
 END;
+
+CREATE OR ALTER VIEW dbo.vw_FreelancerPerformanceSummary AS
+SELECT 
+    f.Freelancer_ID,
+    f.Full_Name AS Freelancer_Name,
+    f.Location,
+    f.Experience_Years,
+    COUNT(DISTINCT pa.Assignment_ID) AS Total_Assigned_Projects,
+    COUNT(DISTINCT CASE WHEN pa.Assignment_Status = 'Completed' THEN pa.Assignment_ID END) AS Completed_Projects,
+    dbo.fn_GetFreelancerAvgRating(f.Freelancer_ID) AS Average_Rating,
+    COUNT(DISTINCT r.Review_ID) AS Total_Client_Reviews,
+    ISNULL(SUM(CASE WHEN pay.Payment_Status = 'Completed' THEN pay.Amount ELSE 0 END), 0.00) AS Total_Earnings
+FROM Freelancer f
+LEFT JOIN Project_Assignment pa ON f.Freelancer_ID = pa.Freelancer_ID
+LEFT JOIN Review r ON pa.Assignment_ID = r.Assignment_ID AND r.Reviewer_Type = 'Client'
+LEFT JOIN Payment pay ON pa.Assignment_ID = pay.Assignment_ID
+GROUP BY 
+    f.Freelancer_ID,
+    f.Full_Name,
+    f.Location,
+    f.Experience_Years;
+
+CREATE OR ALTER VIEW dbo.vw_AICategoryAnalyticsReport AS
+SELECT 
+    s.Skill_Category,
+    COUNT(DISTINCT p.Project_ID) AS Total_Projects,
+    COUNT(DISTINCT pa.Assignment_ID) AS Assigned_Projects,
+    ISNULL(AVG(p.Budget), 0.00) AS Average_Project_Budget,
+    ISNULL(SUM(CASE WHEN pay.Payment_Status = 'Completed' THEN pay.Amount ELSE 0 END), 0.00) AS Total_Collected_Revenue
+FROM AI_Skill s
+LEFT JOIN Project_Requirement pr ON s.Skill_ID = pr.Skill_ID
+LEFT JOIN Project p ON pr.Project_ID = p.Project_ID
+LEFT JOIN Project_Assignment pa ON p.Project_ID = pa.Project_ID
+LEFT JOIN Payment pay ON pa.Assignment_ID = pay.Assignment_ID
+GROUP BY s.Skill_Category;
