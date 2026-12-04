@@ -311,6 +311,9 @@ try {
                 </div>
             </div>
         </div>
+        <footer>
+            © <?php echo date("Y"); ?> AI Freelance. All Rights Reserved.
+        </footer>
     </body>
 </html>
 ?>
