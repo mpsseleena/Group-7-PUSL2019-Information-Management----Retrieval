@@ -191,6 +191,126 @@ try {
                 <?php endif; ?>
             </div>
         </header>
+        <div class="container">
+            <div class="page-header">
+                <span>Feedback & Quality Assurance</span>
+                <h1>Project Ratings & Reviews</h1>
+                <p>Submit verified feedback for project assignments and explore freelancer rating scores across the platform.</p>
+            </div>
+
+            <?php if ($success_msg !== ""): ?>
+                <div class="alert alert-success"><?php echo htmlspecialchars($success_msg); ?></div>
+            <?php endif; ?>
+            <?php if ($error_msg !== ""): ?>
+                <div class="alert alert-error"><?php echo htmlspecialchars($error_msg); ?></div>
+            <?php endif; ?>
+
+            <div class="main-grid">
+                <div class="form-card">
+                    <h2>Leave a Review</h2>
+                    <p class="sub">Rate your experience on a project assignment.</p>
+
+                    <form method="POST" action="">
+                        <div class="form-group">
+                            <label>Select Project Assignment</label>
+                            <select name="assignment_id" required>
+                                <option value="">-- Choose Assignment --</option>
+                                <?php foreach ($assignments as $a): ?>
+                                    <option value="<?php echo (int)$a["Assignment_ID"]; ?>">
+                                        #<?php echo (int)$a["Assignment_ID"]; ?> - <?php echo htmlspecialchars($a["Project_Title"]); ?>
+                                        (<?php echo htmlspecialchars($a["Organization_Name"]); ?> / <?php echo htmlspecialchars($a["Freelancer_Name"]); ?>)
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Reviewing As</label>
+                            <?php if ($role === "Client" || $role === "Freelancer"): ?>
+                                <input type="hidden" name="reviewer_type" value="<?php echo htmlspecialchars($role); ?>">
+                                <select disabled>
+                                    <option><?php echo htmlspecialchars($role); ?></option>
+                                </select>
+                            <?php else: ?>
+                                <select name="reviewer_type" required>
+                                    <option value="">-- Select Role --</option>
+                                    <option value="Client">Client (Rating Freelancer)</option>
+                                    <option value="Freelancer">Freelancer (Rating Client)</option>
+                                </select>
+                            <?php endif; ?>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Rating (1 to 5 Stars)</label>
+                            <select name="rating" required>
+                                <option value="5">★★★★★ (5 - Excellent)</option>
+                                <option value="4">★★★★☆ (4 - Very Good)</option>
+                                <option value="3">★★★☆☆ (3 - Good)</option>
+                                <option value="2">★★☆☆☆ (2 - Fair)</option>
+                                <option value="1">★☆☆☆☆ (1 - Poor)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Review Comment</label>
+                            <textarea name="review_comment" rows="4" placeholder="Share details about work quality, communication, and deadlines..." required></textarea>
+                        </div>
+
+                        <button type="submit" name="submit_review" class="btn-submit">Submit Review</button>
+                    </form>
+                </div>
+
+                <div>
+                    <div class="feed-header">
+                        <h2>Platform Reviews (<?php echo count($reviews); ?>)</h2>
+                        <div class="filter-bar">
+                            <input type="text" id="searchInput" placeholder="Search project or freelancer..." onkeyup="filterReviews()">
+                            <select id="typeFilter" onchange="filterReviews()">
+                                <option value="all">All Reviewers</option>
+                                <option value="Client">Client Reviews</option>
+                                <option value="Freelancer">Freelancer Reviews</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="reviews-list" id="reviewsList">
+                        <?php if (empty($reviews)): ?>
+                            <div class="review-card">
+                                <p style="color:#777;">No reviews found yet. Submit the first review using the form on the left!</p>
+                            </div>
+                        <?php else: ?>
+                            <?php foreach ($reviews as $rev): ?>
+                                <?php
+                                    $stars = str_repeat("★", (int)$rev["Rating"]) . str_repeat("☆", 5 - (int)$rev["Rating"]);
+                                    $badgeClass = ($rev["Reviewer_Type"] === "Client") ? "badge-client" : "badge-freelancer";
+                                ?>
+                                <div class="review-card" data-type="<?php echo htmlspecialchars($rev["Reviewer_Type"]); ?>">
+                                    <div class="review-top">
+                                        <span class="badge <?php echo $badgeClass; ?>"><?php echo htmlspecialchars($rev["Reviewer_Type"]); ?> Review</span>
+                                        <span class="stars"><?php echo $stars; ?></span>
+                                    </div>
+                                    <div class="review-project">
+                                        <?php echo htmlspecialchars($rev["Project_Title"]); ?>
+                                        <small style="font-weight:normal; color:#888;">(Assignment #<?php echo (int)$rev["Assignment_ID"]; ?>)</small>
+                                    </div>
+                                    <p class="review-comment">"<?php echo htmlspecialchars($rev["Review_Comment"]); ?>"</p>
+                                    <div class="review-meta">
+                                        <div>
+                                            <strong>Client:</strong> <?php echo htmlspecialchars($rev["Client_Name"]); ?> |
+                                            <strong>Freelancer:</strong> <?php echo htmlspecialchars($rev["Freelancer_Name"]); ?>
+                                        </div>
+                                        <div style="display:flex; gap:12px; align-items:center;">
+                                            <span class="avg-pill">★ <?php echo number_format((float)$rev["Freelancer_Avg_Rating"], 2); ?> Avg</span>
+                                            <span>Date: <?php echo htmlspecialchars($rev["Review_Date"]); ?></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
     </body>
 </html>
 ?>
