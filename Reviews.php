@@ -42,4 +42,51 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["submit_review"])) {
         }
     }
 }
+$assignments = [];
+try {
+    if ($role === "Client" && $client_id) {
+        $stmt = $conn->prepare("
+            SELECT pa.Assignment_ID, p.Project_Title, f.Full_Name AS Freelancer_Name, c.Organization_Name
+            FROM Project_Assignment pa
+            INNER JOIN Project p ON pa.Project_ID = p.Project_ID
+            INNER JOIN Freelancer f ON pa.Freelancer_ID = f.Freelancer_ID
+            INNER JOIN Client c ON p.Client_ID = c.Client_ID
+            WHERE p.Client_ID = ?
+              AND NOT EXISTS (
+                  SELECT 1 FROM Review r WHERE r.Assignment_ID = pa.Assignment_ID AND r.Reviewer_Type = 'Client'
+              )
+            ORDER BY pa.Assignment_ID DESC
+        ");
+        $stmt->execute([$client_id]);
+        $assignments = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } elseif ($role === "Freelancer" && $freelancer_id) {
+        $stmt = $conn->prepare("
+            SELECT pa.Assignment_ID, p.Project_Title, f.Full_Name AS Freelancer_Name, c.Organization_Name
+            FROM Project_Assignment pa
+            INNER JOIN Project p ON pa.Project_ID = p.Project_ID
+            INNER JOIN Freelancer f ON pa.Freelancer_ID = f.Freelancer_ID
+            INNER JOIN Client c ON p.Client_ID = c.Client_ID
+            WHERE pa.Freelancer_ID = ?
+              AND NOT EXISTS (
+                  SELECT 1 FROM Review r WHERE r.Assignment_ID = pa.Assignment_ID AND r.Reviewer_Type = 'Freelancer'
+              )
+            ORDER BY pa.Assignment_ID DESC
+        ");
+        $stmt->execute([$freelancer_id]);
+        $assignments = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } else {
+        $stmt = $conn->query("
+            SELECT pa.Assignment_ID, p.Project_Title, f.Full_Name AS Freelancer_Name, c.Organization_Name
+            FROM Project_Assignment pa
+            INNER JOIN Project p ON pa.Project_ID = p.Project_ID
+            INNER JOIN Freelancer f ON pa.Freelancer_ID = f.Freelancer_ID
+            INNER JOIN Client c ON p.Client_ID = c.Client_ID
+            ORDER BY pa.Assignment_ID DESC
+        ");
+        $assignments = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+} catch (PDOException $e) {
+    $error_msg = "Could not load assignments: " . htmlspecialchars($e->getMessage());
+}
+
 ?>
