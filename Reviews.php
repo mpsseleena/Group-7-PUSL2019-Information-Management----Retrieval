@@ -114,6 +114,7 @@ try {
 } catch (PDOException $e) {
     $error_msg = "Could not load reviews: " . htmlspecialchars($e->getMessage());
 }
+?>
 <html>
     <head>
         <meta charset="UTF-8">
@@ -314,6 +315,18 @@ try {
         <footer>
             © <?php echo date("Y"); ?> AI Freelance. All Rights Reserved.
         </footer>
+        <script>
+            function filterReviews() {
+                const query = document.getElementById("searchInput").value.toLowerCase();
+                const type = document.getElementById("typeFilter").value;
+                const cards = document.querySelectorAll("#reviewsList .review-card");
+
+                cards.forEach(card => {
+                    const textMatch = card.textContent.toLowerCase().includes(query);
+                    const typeMatch = (type === "all") || (card.getAttribute("data-type") === type);
+                    card.style.display = (textMatch && typeMatch) ? "block" : "none";
+                });
+            }
+        </script>
     </body>
 </html>
-?>
