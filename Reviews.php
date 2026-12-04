@@ -170,5 +170,27 @@ try {
             footer { background: #17251f; color: #bdc7c1; text-align: center; padding: 22px; margin-top: 60px; font-size: 12px; }
         </style>
     </head>
+    <body>
+        <header class="navbar">
+            <div class="logo">
+                <span>AI</span> Freelance
+                <small>AI Projects & Services Platform</small>
+            </div>
+            <nav class="nav-links">
+                <a href="index.php">Home</a>
+                <a href="Reviews.php" class="active">Reviews</a>
+                <a href="Analytics.php">Analytics</a>
+            </nav>
+            <div class="nav-buttons">
+                <?php if ($role !== ""): ?>
+                    <span style="font-size:13px; color:#555;">Logged in as <strong><?php echo htmlspecialchars($role); ?></strong></span>
+                    <a href="login.php" class="login-btn">Switch Account</a>
+                <?php else: ?>
+                    <a href="login.php" class="login-btn">Log In</a>
+                    <a href="register.php" class="signup-btn">Sign Up</a>
+                <?php endif; ?>
+            </div>
+        </header>
+    </body>
 </html>
 ?>
