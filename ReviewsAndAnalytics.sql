@@ -85,3 +85,32 @@ LEFT JOIN Project p ON pr.Project_ID = p.Project_ID
 LEFT JOIN Project_Assignment pa ON p.Project_ID = pa.Project_ID
 LEFT JOIN Payment pay ON pa.Assignment_ID = pay.Assignment_ID
 GROUP BY s.Skill_Category;
+
+-- Query 1: Freelancer Leaderboard (Ordered by Rating & Total Earnings)
+SELECT * 
+FROM dbo.vw_FreelancerPerformanceSummary
+ORDER BY Average_Rating DESC, Total_Earnings DESC;
+
+-- Query 2: AI Skill Category Demand & Revenue Summary
+SELECT * 
+FROM dbo.vw_AICategoryAnalyticsReport
+ORDER BY Total_Collected_Revenue DESC;
+
+-- Query 3: Monthly Completed Payment Revenue Trend
+SELECT 
+    FORMAT(Payment_Date, 'yyyy-MM') AS Payment_Month,
+    COUNT(Payment_ID) AS Transaction_Count,
+    SUM(Amount) AS Monthly_Revenue
+FROM Payment
+WHERE Payment_Status = 'Completed'
+GROUP BY FORMAT(Payment_Date, 'yyyy-MM')
+ORDER BY Payment_Month ASC;
+
+-- Query 4: Platform Rating Distribution (1 to 5 Stars)
+SELECT 
+    Rating,
+    Reviewer_Type,
+    COUNT(Review_ID) AS Review_Count
+FROM Review
+GROUP BY Rating, Reviewer_Type
+ORDER BY Rating DESC, Reviewer_Type;
