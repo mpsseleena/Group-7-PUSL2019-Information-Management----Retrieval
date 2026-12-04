@@ -88,5 +88,30 @@ try {
 } catch (PDOException $e) {
     $error_msg = "Could not load assignments: " . htmlspecialchars($e->getMessage());
 }
-
+$reviews = [];
+try {
+    $revStmt = $conn->query("
+        SELECT 
+            r.Review_ID,
+            r.Assignment_ID,
+            r.Reviewer_Type,
+            r.Rating,
+            r.Review_Comment,
+            r.Review_Date,
+            p.Project_Title,
+            f.Freelancer_ID,
+            f.Full_Name AS Freelancer_Name,
+            c.Organization_Name AS Client_Name,
+            dbo.fn_GetFreelancerAvgRating(f.Freelancer_ID) AS Freelancer_Avg_Rating
+        FROM Review r
+        INNER JOIN Project_Assignment pa ON r.Assignment_ID = pa.Assignment_ID
+        INNER JOIN Project p ON pa.Project_ID = p.Project_ID
+        INNER JOIN Freelancer f ON pa.Freelancer_ID = f.Freelancer_ID
+        INNER JOIN Client c ON p.Client_ID = c.Client_ID
+        ORDER BY r.Review_Date DESC, r.Review_ID DESC
+    ");
+    $reviews = $revStmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    $error_msg = "Could not load reviews: " . htmlspecialchars($e->getMessage());
+}
 ?>
