@@ -121,5 +121,128 @@ try {
                 <?php endif; ?>
             </div>
         </header>
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <span>Decision Support & Insights</span>
+                    <h1>Platform Analytics & Reporting</h1>
+                    <p>Real-time performance metrics, AI category revenue, and freelancer rating analytics.</p>
+                </div>
+                <button class="print-btn" onclick="window.print()">Export / Print Report</button>
+            </div>
+
+            <?php if ($error_msg !== ""): ?>
+                <div class="alert-error"><?php echo htmlspecialchars($error_msg); ?></div>
+            <?php endif; ?>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <small>Total Collected Revenue</small>
+                    <h2>$<?php echo number_format($kpis["total_revenue"], 2); ?></h2>
+                </div>
+                <div class="kpi-card">
+                    <small>Total AI Projects</small>
+                    <h2><?php echo $kpis["total_projects"]; ?></h2>
+                </div>
+                <div class="kpi-card">
+                    <small>Completed Assignments</small>
+                    <h2><?php echo $kpis["completed_assignments"]; ?></h2>
+                </div>
+                <div class="kpi-card">
+                    <small>Average Platform Rating</small>
+                    <h2>★ <?php echo number_format($kpis["avg_platform_rating"], 2); ?> / 5</h2>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="panel-card">
+                    <h3>Revenue by AI Skill Category</h3>
+                    <p>Powered by SQL View: <code>dbo.vw_AICategoryAnalyticsReport</code></p>
+                    <canvas id="categoryChart" height="190"></canvas>
+                </div>
+
+                <div class="panel-card">
+                    <h3>Monthly Completed Revenue Trend</h3>
+                    <p>Aggregated from completed transactions in <code>dbo.Payment</code></p>
+                    <canvas id="monthlyChart" height="190"></canvas>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h3>Top Freelancer Performance & Rating Report</h3>
+                <p>Powered by SQL View: <code>dbo.vw_FreelancerPerformanceSummary</code> & UDF: <code>dbo.fn_GetFreelancerAvgRating</code></p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Freelancer Name</th>
+                                <th>Location</th>
+                                <th>Experience</th>
+                                <th>Assigned</th>
+                                <th>Completed</th>
+                                <th>Avg Rating</th>
+                                <th>Reviews</th>
+                                <th>Total Earnings</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (empty($freelancer_report)): ?>
+                                <tr><td colspan="9" style="text-align:center; color:#777;">No freelancer records found.</td></tr>
+                            <?php else: ?>
+                                <?php foreach ($freelancer_report as $row): ?>
+                                    <tr>
+                                        <td>#<?php echo (int)$row["Freelancer_ID"]; ?></td>
+                                        <td><strong><?php echo htmlspecialchars($row["Freelancer_Name"]); ?></strong></td>
+                                        <td><?php echo htmlspecialchars($row["Location"] ?? "N/A"); ?></td>
+                                        <td><?php echo (int)$row["Experience_Years"]; ?> yrs</td>
+                                        <td><?php echo (int)$row["Total_Assigned_Projects"]; ?></td>
+                                        <td><?php echo (int)$row["Completed_Projects"]; ?></td>
+                                        <td><span class="rating-badge">★ <?php echo number_format((float)$row["Average_Rating"], 2); ?></span></td>
+                                        <td><?php echo (int)$row["Total_Client_Reviews"]; ?></td>
+                                        <td><strong>$<?php echo number_format((float)$row["Total_Earnings"], 2); ?></strong></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h3>AI Skill Category Demand & Revenue Summary</h3>
+                <p>Detailed tabular breakdown from <code>dbo.vw_AICategoryAnalyticsReport</code></p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>AI Skill Category</th>
+                                <th>Total Projects</th>
+                                <th>Assigned Projects</th>
+                                <th>Avg Project Budget</th>
+                                <th>Total Collected Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (empty($category_report)): ?>
+                                <tr><td colspan="5" style="text-align:center; color:#777;">No category records found.</td></tr>
+                            <?php else: ?>
+                                <?php foreach ($category_report as $cat): ?>
+                                    <tr>
+                                        <td><strong><?php echo htmlspecialchars($cat["Skill_Category"]); ?></strong></td>
+                                        <td><?php echo (int)$cat["Total_Projects"]; ?></td>
+                                        <td><?php echo (int)$cat["Assigned_Projects"]; ?></td>
+                                        <td>$<?php echo number_format((float)$cat["Average_Project_Budget"], 2); ?></td>
+                                        <td><strong>$<?php echo number_format((float)$cat["Total_Collected_Revenue"], 2); ?></strong></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </body>
 </html>
