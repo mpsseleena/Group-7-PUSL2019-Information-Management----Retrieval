@@ -244,5 +244,46 @@ try {
                 </div>
             </div>
         </div>
+        <footer>
+            © <?php echo date("Y"); ?> AI Freelance. All Rights Reserved.
+        </footer>
+
+        <script>
+        const catLabels = <?php echo json_encode(array_column($category_report, "Skill_Category")); ?>;
+        const catRevenue = <?php echo json_encode(array_map("floatval", array_column($category_report, "Total_Collected_Revenue"))); ?>;
+
+        new Chart(document.getElementById("categoryChart"), {
+            type: "bar",
+            data: {
+                labels: catLabels.length ? catLabels : ["No Data Yet"],
+                datasets: [{
+                    label: "Collected Revenue ($)",
+                    data: catRevenue.length ? catRevenue :,
+                    backgroundColor: "#2eb872",
+                    borderRadius: 6
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+
+        const monthLabels = <?php echo json_encode(array_column($monthly_report, "Payment_Month")); ?>;
+        const monthRevenue = <?php echo json_encode(array_map("floatval", array_column($monthly_report, "Monthly_Revenue"))); ?>;
+
+        new Chart(document.getElementById("monthlyChart"), {
+            type: "line",
+            data: {
+                labels: monthLabels.length ? monthLabels : ["No Data Yet"],
+                datasets: [{
+                    label: "Monthly Revenue ($)",
+                    data: monthRevenue.length ? monthRevenue :,
+                    borderColor: "#176b4a",
+                    backgroundColor: "rgba(46, 184, 114, 0.15)",
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: { responsive: true }
+        });
+        </script>
     </body>
 </html>
