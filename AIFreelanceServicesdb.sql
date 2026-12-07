@@ -12,18 +12,20 @@ CREATE TABLE Freelancer (
     Experience_Years INT DEFAULT 0,
     Portfolio_URL VARCHAR(255),
     Registration_Date DATE DEFAULT GETDATE(),
+    Profile_Picture VARCHAR(255)
 );
 
 CREATE TABLE Client (
     Client_ID INT PRIMARY KEY,
     Organization_Name VARCHAR(150) NOT NULL,
     Password VARCHAR(50) NOT NULL,
-    Contact_Person VARCHAR(100) NOT NULL,
+    Client_Name VARCHAR(100) NOT NULL,
     Email VARCHAR(100) NOT NULL UNIQUE,
     Phone VARCHAR(15),
     Address VARCHAR(100),
     Client_Type VARCHAR(50),
-    Registration_Date DATE DEFAULT GETDATE()
+    Registration_Date DATE DEFAULT GETDATE(),
+    Profile_Picture VARCHAR(255)
 );
 
 CREATE TABLE Admin (
