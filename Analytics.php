@@ -102,24 +102,23 @@ try {
     </head>
     <body>
         <header class="navbar">
+
             <div class="logo">
                 <span>AI</span> Freelance
                 <small>AI Projects & Services Platform</small>
             </div>
+        
             <nav class="nav-links">
-                <a href="index.php">Home</a>
-                <a href="Reviews.php">Reviews</a>
-                <a href="Analytics.php" class="active">Analytics</a>
+                <a href="index.php" class="active">Home</a>
+                <a href="client/">Hire Talent</a>
+                <a href="freelancer/">Find Work</a>
             </nav>
+        
             <div class="nav-buttons">
-                <?php if ($role !== ""): ?>
-                    <span style="font-size:13px; color:#555;">Logged in as <strong><?php echo htmlspecialchars($role); ?></strong></span>
-                    <a href="login.php" class="login-btn">Switch Account</a>
-                <?php else: ?>
-                    <a href="login.php" class="login-btn">Log In</a>
-                    <a href="register.php" class="signup-btn">Sign Up</a>
-                <?php endif; ?>
+                <a href="login.php" class="login-btn">Log In</a>
+                <a href="register.php" class="signup-btn">Sign Up</a>
             </div>
+        
         </header>
         <div class="container">
             <div class="page-header">
