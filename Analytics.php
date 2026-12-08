@@ -156,20 +156,17 @@ try {
             <div class="charts-grid">
                 <div class="panel-card">
                     <h3>Revenue by AI Skill Category</h3>
-                    <p>Powered by SQL View: <code>dbo.vw_AICategoryAnalyticsReport</code></p>
                     <canvas id="categoryChart" height="190"></canvas>
                 </div>
 
                 <div class="panel-card">
                     <h3>Monthly Completed Revenue Trend</h3>
-                    <p>Aggregated from completed transactions in <code>dbo.Payment</code></p>
                     <canvas id="monthlyChart" height="190"></canvas>
                 </div>
             </div>
 
             <div class="panel-card">
                 <h3>Top Freelancer Performance & Rating Report</h3>
-                <p>Powered by SQL View: <code>dbo.vw_FreelancerPerformanceSummary</code> & UDF: <code>dbo.fn_GetFreelancerAvgRating</code></p>
 
                 <div class="table-wrap">
                     <table>
@@ -211,7 +208,6 @@ try {
 
             <div class="panel-card">
                 <h3>AI Skill Category Demand & Revenue Summary</h3>
-                <p>Detailed tabular breakdown from <code>dbo.vw_AICategoryAnalyticsReport</code></p>
 
                 <div class="table-wrap">
                     <table>
