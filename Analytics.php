@@ -56,7 +56,7 @@ try {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Platform Analytics & Reports | AI Freelance</title>
-        <script src="https://jsdelivr.net"></script>
+        <script src="https:/cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
         <style>
             * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
             body { background: #f5f8fa; color: #17251f; }
@@ -257,7 +257,7 @@ try {
                 labels: catLabels.length ? catLabels : ["No Data Yet"],
                 datasets: [{
                     label: "Collected Revenue ($)",
-                    data: catRevenue.length ? catRevenue :,
+                    data: catRevenue.length ? catRevenue :[0],
                     backgroundColor: "#2eb872",
                     borderRadius: 6
                 }]
@@ -274,7 +274,7 @@ try {
                 labels: monthLabels.length ? monthLabels : ["No Data Yet"],
                 datasets: [{
                     label: "Monthly Revenue ($)",
-                    data: monthRevenue.length ? monthRevenue :,
+                    data: monthRevenue.length ? monthRevenue :[0],
                     borderColor: "#176b4a",
                     backgroundColor: "rgba(46, 184, 114, 0.15)",
                     fill: true,
